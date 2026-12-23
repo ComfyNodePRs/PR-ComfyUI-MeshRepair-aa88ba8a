@@ -11,7 +11,15 @@ Blender are not needed for these nodes.
 
 ## Install
 
-Clone this repository into your ComfyUI `custom_nodes` directory, install
+Version **0.1.0** is available on
+[Comfy Registry](https://registry.comfy.org/publishers/alphadl/nodes/comfyui-meshrepair)
+under publisher `alphadl`. With Comfy CLI configured for your ComfyUI installation:
+
+```sh
+comfy node install comfyui-meshrepair
+```
+
+For manual installation, clone this repository into your ComfyUI `custom_nodes` directory, install
 `requirements.txt` with **the Python used by ComfyUI**, then restart ComfyUI.
 
 ```sh
@@ -153,5 +161,7 @@ The **Publish to Comfy Registry** Actions workflow runs the portable tests and
 publishes the checked-out version only when manually dispatched on `main`.
 It needs the publisher's key in the repository secret `REGISTRY_ACCESS_TOKEN`;
 never commit a key. See the [official publishing guide](https://docs.comfy.org/registry/publishing).
-Publisher registration, a source repository, and a Manager PR do not by
-themselves mean that a Registry package version has been published.
+Version **0.1.0** was published from commit
+[`48ef620`](https://github.com/alphadl/ComfyUI-MeshRepair/commit/48ef620842ff71dfba49c6695b42033de55849c1)
+by this [successful publishing run](https://github.com/alphadl/ComfyUI-MeshRepair/actions/runs/51389072427).
+The Registry entry is available independently of the pending Manager catalog PR.
