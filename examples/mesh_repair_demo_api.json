@@ -1,0 +1,49 @@
+{
+  "1": {
+    "class_type": "MeshRepairDemoMesh",
+    "inputs": {
+      "kind": "dirty_closed_box"
+    }
+  },
+  "2": {
+    "class_type": "MeshRepairInspect",
+    "inputs": {
+      "contract_json": "{\"require_closed\": true}",
+      "trimesh": [
+        "1",
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "MeshRepairCleanup",
+    "inputs": {
+      "operation": "clean_and_orient",
+      "contract_json": "{\"require_closed\": true}",
+      "trimesh": [
+        "1",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "MeshRepairSaveReport",
+    "inputs": {
+      "filename_prefix": "demo_before",
+      "report": [
+        "2",
+        1
+      ]
+    }
+  },
+  "5": {
+    "class_type": "MeshRepairSaveReport",
+    "inputs": {
+      "filename_prefix": "demo_after",
+      "report": [
+        "3",
+        1
+      ]
+    }
+  }
+}
