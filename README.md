@@ -147,8 +147,11 @@ tests above and add a regression test for a changed decision or geometry path.
 
 ## Registry publishing
 
-This repository is usable as a git-installed ComfyUI node pack. To publish a
-Registry release, its maintainer must first create/verify their publisher and
-set `PublisherId` in `pyproject.toml`, then follow the
-[official publishing guide](https://docs.comfy.org/registry/publishing).
-A source repository or Manager listing does not imply Registry publication.
+This repository is usable as a git-installed ComfyUI node pack. Its Registry
+publisher is [alphadl](https://registry.comfy.org/publishers/alphadl).
+The **Publish to Comfy Registry** Actions workflow runs the portable tests and
+publishes the checked-out version only when manually dispatched on `main`.
+It needs the publisher's key in the repository secret `REGISTRY_ACCESS_TOKEN`;
+never commit a key. See the [official publishing guide](https://docs.comfy.org/registry/publishing).
+Publisher registration, a source repository, and a Manager PR do not by
+themselves mean that a Registry package version has been published.

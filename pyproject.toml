@@ -21,4 +21,4 @@ include = ["comfyui_meshrepair*"]
 
 [tool.comfy]
 DisplayName = "Mesh Repair"
-# Set PublisherId only after confirming ownership of a Comfy Registry publisher.
+PublisherId = "alphadl"

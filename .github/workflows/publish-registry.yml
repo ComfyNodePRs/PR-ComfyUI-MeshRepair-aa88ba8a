@@ -1,0 +1,41 @@
+name: Publish to Comfy Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comfy-registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate publisher metadata
+        run: |
+          python - <<'PY'
+          import tomllib
+          with open('pyproject.toml', 'rb') as stream:
+              config = tomllib.load(stream)
+          assert config['project']['name'] == 'comfyui-meshrepair'
+          assert config['tool']['comfy']['PublisherId'] == 'alphadl'
+          print('Publishing comfyui-meshrepair', config['project']['version'], 'as alphadl')
+          PY
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python examples/validate_workflows.py
+      - run: python examples/run_geometry_demo.py --output release-check
+      - name: Publish tested package
+        uses: Comfy-Org/publish-node-action@d2366e7abb6ab16f3bb03e3520ae25c8cf749bc9
+        with:
+          skip_checkout: 'true'
+          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
